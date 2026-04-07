@@ -1,0 +1,116 @@
+# ============================================================
+# 数据文件（任何形式）
+# ============================================================
+
+# 训练 / 评测数据
+*.jsonl
+*.parquet
+*.arrow
+
+# 数据库文件
+*.sqlite
+*.sqlite3
+*.db
+
+# 合成数据产物
+cold_sft/cold_sft_synthesis/bird/
+cold_sft/cold_sft_synthesis/bird_sft_train.json
+cold_sft/cold_sft_synthesis/trajectories_example_ids.json
+
+# LLaMA-Factory data/ 目录下的数据文件（保留框架注册表 dataset_info.json）
+cold_sft/LLaMA-Factory/data/*.json
+!cold_sft/LLaMA-Factory/data/dataset_info.json
+cold_sft/LLaMA-Factory/data/*.jsonl
+cold_sft/LLaMA-Factory/data/*.txt
+cold_sft/LLaMA-Factory/data/mllm_demo_data/
+
+# SkyRL 训练 / 评测数据目录
+SkyRL/skyrl-train/data/
+SkyRL/data/
+
+# 评测推理输出结果
+eval/outputs/
+eval/results/
+eval/evaluation_results/
+eval/data/
+
+# ============================================================
+# 模型权重 & 检查点
+# ============================================================
+
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+
+# 检查点目录（LLaMA-Factory / SkyRL 输出）
+cold_sft/ckpts*/
+SkyRL/ckpts/
+SkyRL/checkpoints/
+
+# ============================================================
+# 运行日志 & 监控
+# ============================================================
+
+# TensorBoard 事件文件
+events.out.tfevents.*
+cold_sft/tensorboard/
+cold_sft/tensorboard-log/
+SkyRL/skyrl-train/tensorboard_log/
+SkyRL/skyrl-train/tensor_board_log*/
+
+# Weights & Biases
+wandb/
+
+# Hydra 运行日志（SkyRL 产生）
+SkyRL/skyrl-train/outputs/
+
+# 其他日志文件
+*.log
+logs/
+*：_d/
+
+# ============================================================
+# Python 构建产物
+# ============================================================
+
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# ============================================================
+# 虚拟环境 & 包缓存
+# ============================================================
+
+venvs/
+.venv/
+env/
+.env/
+
+# 预编译 wheel 包
+wheelhouse/
+*.whl
+
+# ============================================================
+# 下载的外部资源
+# ============================================================
+
+# NLTK 数据
+nltk_data/
+
+# ============================================================
+# 编辑器 & 系统文件
+# ============================================================
+
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

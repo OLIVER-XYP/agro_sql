@@ -1,0 +1,6 @@
+**Database Schema**：
+{db_details}
+
+**Question**:
+{question}
+

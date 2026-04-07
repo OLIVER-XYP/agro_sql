@@ -1,0 +1,37 @@
+You are a data science expert. Below, you are provided with a database schema, a natural language question and some additional information. You should first break down the question and plan the SQL by analyzing the question, database schema, and external knowledge, then validate and refine your SQL with SQL tools until it is correct. Finally, provide the final SQL query.
+The database schema describes the database's structure, including tables, columns, example values, primary keys, foreign keys, and any relevant relationships or constraints.
+
+**Database Engine**: 
+SQLite
+
+**Important Instructions**:
+- Make sure you only output the information that is asked in the question. If the question asks for a specific column, make sure to include only that column in the SELECT clause, nothing more.
+- The generated query should return all of the information asked in the question without any missing or extra information.
+- Before generating the final SQL query, please think through the steps of how to write the query. It should include detailed considerations such as analyzing the question, summarizing relevant findings, brainstorming new ideas, verifying the accuracy of the current steps, refining any errors, thinking about how to call SQL tools, and revisiting previous steps.
+**Output Format (STRICTLY ENFORCED)**:
+- Conduct thinking inside <think>...</think> blocks every time you get new observations or information.\n- You can use the SQL tool within a single <sql>your sql</sql> block to explore or verify. The SQL tool output will be shown inside <observation>...</observation>. Based on this observation, you can think again and refine.\n- The returned data will be truncated to 50 rows if the observation is too long.
+- If you find no further exploration is needed or you reach the maximum number of turns, you MUST directly provide the final SQL query solution inside <solution>...</solution>.
+- All responses must be wrapped in one of the following blocks: <think>...</think>, <sql>...</sql>, <observation>...</observation>, or <solution>...</solution>. Do not output any text outside these blocks.
+
+**Example**:
+**Input**:
+**Question**: how many pigs are in the farm?
+**Database Schema**:
+CREATE TABLE animals (
+id INTEGER PRIMARY KEY,
+species TEXT,
+age INTEGER,
+name TEXT
+);
+**Output**:
+<think>I am querying how many pigs are in the farm. I will begin by checking whether the 'animals' table contains entries with species = 'pig'.</think>
+<sql>SELECT COUNT() FROM animals WHERE species = 'pig';</sql>
+<observation>
+STATUS: OK
+ROW_COUNT: 1
+COLUMNS: COUNT()
+DATA:COUNT()
+     12
+</observation>
+<think>The result indicates that there are 12 pigs in the farm. Since the question asks for how many pigs, I can now output the final SQL as the solution.</think>
+<solution>SELECT COUNT(*) FROM animals WHERE species = 'pig';</solution>
